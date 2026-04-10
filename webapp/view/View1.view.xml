@@ -1,0 +1,128 @@
+<mvc:View
+    controllerName="zvendorledger.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:F="sap.ui.layout.form"
+    xmlns:C="sap.ui.core"
+    xmlns:Tab="sap.ui.table"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <F:SimpleForm
+                id="Form1"
+                layout="ResponsiveGridLayout"
+                columnsL="2"
+                columnsXL="2"
+                columnsM="2"
+                editable="true"
+            >
+                <F:content>
+                    <Label
+                        design="Bold"
+                        id="CompanyCode_Label"
+                        text="Company Code"
+                        required="true"
+                    />
+                    <Input
+                        id="CompanyCode"
+                        maxLength="4"
+                        placeholder="Enter Company Code"
+                        required="true"
+                        showValueHelp="true"
+                        valueHelpRequest="onCompanyCodeF4"
+                    />
+                    <Label
+                        design="Bold"
+                        id="customer_from_Label"
+                        text="Vendor"
+                        required="true"
+                    />
+                    <Input
+                        id="_IDGenInput"
+                        maxLength="10"
+                        placeholder="From"
+                        required="true"
+                    />
+                    <Input
+                        id="customer_to_Label"
+                        maxLength="10"
+                        placeholder="To"
+                        required="true"
+                    />
+                    <Label
+                        design="Bold"
+                        id="Profit_Center"
+                        text="Profit Center"
+                        required="true"
+                    />
+                    <Input
+                        id="Profit_Center_from"
+                        maxLength="10"
+                        placeholder="From"
+                        required="true"
+                        showValueHelp="true"
+                        valueHelpRequest="onProfitCenterF4"
+                    />
+                    <Input
+                        id="Profit_Center_to"
+                        maxLength="10"
+                        placeholder="To"
+                        required="true"
+                        showValueHelp="true"
+                        valueHelpRequest="onProfitCenterF4"
+                    />
+
+                    <Label
+                        design="Bold"
+                        id="PostingDate_Label"
+                        text="Posting Date"
+                        required="true"
+                    />
+                    <DatePicker
+                        id="From_PostingDate"
+                        valueFormat="dd/MM/yyyy"
+                        displayFormat="dd/MM/yyyy"
+                    />
+
+                    <DatePicker
+                        id="To_PostingDate"
+                        valueFormat="dd/MM/yyyy"
+                        displayFormat="dd/MM/yyyy"
+                    />
+                    <Label id="_IDGenLabel"
+                        design="Bold"
+                        text="Selection Type"
+                    />
+
+                    <RadioButtonGroup
+                        id="rbGroup"
+                        columns="2"
+                        select="onRadioSelect"
+                    >
+                        <buttons>
+                            <RadioButton id="_IDGenRadioButton1" text="Print" />
+                            <RadioButton id="_IDGenRadioButton2" text="Downnload" />
+                        </buttons>
+                    </RadioButtonGroup>
+                    <Label
+                        design="Bold"
+                        id="Print_ButtonLabel"
+                    />
+                    <Button
+                        id="PrintButton"
+                        icon="sap-icon://print"
+                        text="Execute"
+                        press="Execute"
+                        width="60%"
+                        type="Emphasized"
+                    />
+                    <C:Title id="coret" />
+                </F:content>
+            </F:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>
